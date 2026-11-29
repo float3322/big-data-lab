@@ -13,15 +13,18 @@ zobaczysz sezonowość (matury, wakacje, święta) i nagłe wydarzenia. Kilka mi
 Licencja danych: https://dumps.wikimedia.org/other/clickstream/readme.html(All Analytics datasets are available under the Creative Commons CC0 dedication.)
 
 Instrukcja uruchomienia: 
+
 uv sync
-uv run marimo edit notebooks/01_pozyskanie.py    # pobiera/generuje dane
+uv run marimo edit notebooks/01_pozyskanie.py 
 uv run marimo edit notebooks/02_jakosc.py
 uv run marimo edit notebooks/03_analiza.py
+uv run marimo edit notebooks/04_aplikacja.py
+
 
 Struktura repozytorium:
-projekt-bigdata-Bakhmanov/
+projekt-bigdata-nazwisko/
 ├── pyproject.toml            # uv: name, requires-python = ">=3.14", zależności z dolnymi wersjami
-├── .python-version           # 3.14
+├── .python-version           # 3.15
 ├── uv.lock                   # OBOWIĄZKOWO w repozytorium
 ├── README.md                 # temat, autor, dane (źródło, licencja, rozmiar), uruchomienie, wnioski, Wykorzystanie AI
 ├── .gitignore                # data/, .venv/, __marimo__/
@@ -37,4 +40,4 @@ projekt-bigdata-Bakhmanov/
 └── docs/
     └── prezentacja.pdf
 
-„Wykorzystanie AI” | — |
+„Wykorzystanie AI” | + |
