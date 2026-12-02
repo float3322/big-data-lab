@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv/
 env/
 venv/
 ENV/
@@ -213,6 +214,9 @@ tempCodeRunnerFile.py
 
 # PyPI configuration file
 .pypirc
+
+#data
+data/
 
 # Marimo
 marimo/_static/

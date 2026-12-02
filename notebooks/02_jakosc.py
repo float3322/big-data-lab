@@ -183,7 +183,7 @@ def _(
         [
             mo.md(
                 f"""
-                ### 02. Jakość danych (O4) i format Parquet (O5)
+                ###Jakość danych i format Parquet
                 - **Typy:** `{schema_info}`
                 - **Braki:** `{nulls_by_col}`
                 - **Duplikaty:** pełne wiersze = `{exact_duplicates}`, klucze `(prev, curr, type, month)` = `{key_duplicates}`
@@ -193,7 +193,7 @@ def _(
                 """
             ),
             mo.ui.table(impact_df.to_pandas()),
-            mo.md("#### O5: uzasadnienie wyboru formatu"),
+            mo.md("Uzasadnienie wyboru formatu"),
             mo.ui.table(compression_df.to_pandas()),
             mo.md(
                 f"""

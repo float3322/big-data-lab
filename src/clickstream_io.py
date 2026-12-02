@@ -2,7 +2,7 @@ from pathlib import Path
 
 import polars as pl
 
-MONTHS = [f"2026-{m:02d}" for m in range(3, 11)]  # używane tylko w download.py / 03_analiza.py
+MONTHS = [f"2026-{m:02d}" for m in range(3, 11)] 
 CLEAN_FILENAME = "clickstream_plwiki_clean.parquet"
 RAW_PATTERN = "clickstream-plwiki-*.tsv"
 SCHEMA = {"prev": pl.String, "curr": pl.String, "type": pl.String, "n": pl.Int64}
@@ -24,7 +24,6 @@ def get_project_root(file_path: str | None = None) -> Path:
 
 
 def raw_files(raw_dir: Path) -> list[Path]:
-    """Wszystkie surowe pliki TSV w katalogu, posortowane po nazwie (miesiącu)."""
     files = sorted(raw_dir.glob(RAW_PATTERN))
     if not files:
         raise FileNotFoundError(f"Brak plików {RAW_PATTERN} w {raw_dir}")
@@ -32,7 +31,6 @@ def raw_files(raw_dir: Path) -> list[Path]:
 
 
 def scan_raw_clickstream(raw_dir: Path) -> pl.LazyFrame:
-    """Scala wszystkie pliki w jeden LazyFrame z dodatkową kolumną month."""
     frames = []
     for path in raw_files(raw_dir):
         month = path.stem.removeprefix("clickstream-plwiki-")

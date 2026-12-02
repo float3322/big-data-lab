@@ -70,11 +70,8 @@ def _(
     time,
     tsv_mb,
 ):
-    # O7 + benchmark narzędzi: to samo zapytanie w pandas / Polars / DuckDB.
-    # Zapytanie: top 10 artykułów docelowych dla type='link' i n>=10.
-    # Każda funkcja zwraca (nazwa_top1, kliknięcia_top1) do kontroli zgodności wyników.
     def _bench(fn, repeats=3):
-        fn()  # rozgrzewka (cache dyskowy)
+        fn()
         ts = []
         res = None
         for _ in range(repeats):
@@ -200,7 +197,6 @@ def _(
 
 @app.cell
 def _(con, pl, pq_path):
-    # O6: agregacje w DuckDB bezpośrednio na pliku Parquet
     df_by_type = con.sql(
         f"""
         SELECT
@@ -250,7 +246,6 @@ def _(con, pl, pq_path):
     ).pl()
     months = months_df["month"].to_list()
 
-    # liczby do wniosków (O9)
     total_clicks = int(df_by_type["total_clicks"].sum())
     link_clicks = int(df_by_type.filter(pl.col("type") == "link")["total_clicks"].sum())
 
@@ -392,9 +387,9 @@ def _(
 
     mo.vstack(
         [
-            mo.md("### 03. Analiza, pomiary i wizualizacje"),
+            mo.md("###Analiza, pomiary i wizualizacje"),
             mo.md(
-                "#### O7 i benchmark narzędzi: to samo zapytanie "
+                "#### benchmark narzędzi"
                 "(top 10 `curr` dla `type='link'`, `n>=10`), rozgrzewka + mediana z 3 uruchomień"
             ),
             mo.ui.table(bench_df.to_pandas()),
