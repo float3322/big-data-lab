@@ -13,19 +13,18 @@ zobaczysz sezonowość (matury, wakacje, święta) i nagłe wydarzenia. Kilka mi
 
 Licencja danych: https://dumps.wikimedia.org/other/clickstream/readme.html(All Analytics datasets are available under the Creative Commons CC0 dedication.)
 
-Rozmiar projectu:883MB
+Rozmiar projectu:223KB
 
 Instrukcja uruchomienia: 
 
 1.uv sync
 jeżeli trzeba zainstalować to piszemy:
 uv add duckdb altair pandas pyarrow polars marimo
-2.uv run python src/clickstream_io.py
-3.uv run python src/download.py #pobieramy dane(TSV.gz)
-4.uv run marimo edit notebooks/01_pozyskanie.py 
-5.uv run marimo edit notebooks/02_jakosc.py
-6.uv run marimo edit notebooks/03_analiza.py
-7.uv run marimo edit notebooks/04_aplikacja.py
+2.uv run python src/download.py #pobieramy dane(TSV.gz)
+3.uv run marimo edit notebooks/01_pozyskanie.py 
+4.uv run marimo edit notebooks/02_jakosc.py
+5.uv run marimo edit notebooks/03_analiza.py
+6.uv run marimo edit notebooks/04_aplikacja.py
 
 
 Struktura repozytorium:
@@ -40,8 +39,10 @@ projekt-bigdata-Bakhmanov/
 │   ├── 02_jakosc.py          # raport jakości, poprawki → data/processed/*.parquet
 │   ├── 03_analiza.py         # analiza, pomiary, wykresy, wnioski
 │   └── 04_aplikacja.py       # (opcjonalnie) dashboard: uv run marimo run notebooks/04_aplikacja.py
-├── src/                      # (opcjonalnie) wspólne funkcje importowane przez notatniki
-├── data/                     # NIE commitujemy danych (zbyt duże) — tylko skrypty, które je tworzą
+├── src/    
+|   ├── clickstream_io.py
+|   ├── download.py           
+├── data/                     
 │   ├── raw/
 │   └── processed/
 └── docs/

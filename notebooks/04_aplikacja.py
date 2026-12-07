@@ -70,7 +70,7 @@ def _(alt, con, mo, pq_path, top_k, type_dd):
 
     mo.vstack(
         [
-            mo.md("## Polish Wikipedia Clickstream (2026-10) — Dashboard"),
+            mo.md("## Polish Wikipedia Clickstream — Dashboard"),
             mo.hstack([type_dd, top_k]),
             mo.stat(value=f"{int(df_top['clicks'].sum() or 0):,}", label="Kliknięcia w top-N"),
             chart,

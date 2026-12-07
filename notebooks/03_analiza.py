@@ -17,7 +17,7 @@ def _():
     import marimo as mo
     from pathlib import Path
 
-    return Path, alt, csv, duckdb, mo, pd, pl, statistics, sys, time
+    return Path, csv, duckdb, pd, pl, statistics, sys, time
 
 
 @app.cell
@@ -184,15 +184,6 @@ def _(
         "parquet_size_mb": round(pq_mb, 2),
         "saved_pct": round((1 - pq_mb / tsv_mb) * 100, 1),
     }
-    return (
-        bench_df,
-        benchmarks,
-        best_per_tool,
-        fastest,
-        results_match,
-        speedup,
-        speedup_vs_pandas,
-    )
 
 
 @app.cell
@@ -216,7 +207,7 @@ def _(con, pl, pq_path):
         WHERE CAST(type AS VARCHAR) = 'link'
         GROUP BY 1
         ORDER BY total_clicks DESC
-        LIMIT 15
+        LIMIT 10
         """
     ).pl()
 
@@ -262,26 +253,11 @@ def _(con, pl, pq_path):
         "month_first": months[0],
         "month_last": months[-1],
     }
-    return df_by_type, df_top_curr, df_top_sources, facts
 
 
-@app.cell
-def _(
-    alt,
-    bench_df,
-    benchmarks,
-    best_per_tool,
-    df_by_type,
-    df_top_curr,
-    df_top_sources,
-    facts,
-    fastest,
-    mo,
-    results_match,
-    speedup,
-    speedup_vs_pandas,
-):
-    c1 = (
+app._unparsable_cell(
+    r"""
+        c1 = (
         alt.Chart(df_by_type.to_pandas())
         .mark_bar()
         .encode(
@@ -300,7 +276,7 @@ def _(
             y=alt.Y("curr:N", sort="-x", title="Artykuł docelowy"),
             tooltip=["curr:N", "total_clicks:Q"],
         )
-        .properties(title="2. Top 15 artykułów docelowych (link)", width=560, height=340)
+        .properties(title="2. Top 10 artykułów docelowych (link)", width=560, height=340)
     )
 
     c3 = (
@@ -323,7 +299,7 @@ def _(
             color=alt.Color("narzedzie:N", title="Narzędzie"),
             tooltip=["wariant:N", "czas_s:Q", "top1:N"],
         )
-        .properties(title="4. Benchmark narzędzi: to samo zapytanie", width=560, height=260)
+        .properties(title="Benchmark narzędzi", width=560, height=260)
     )
 
     _tot = facts["total_clicks"]
@@ -403,6 +379,9 @@ def _(
             mo.md(_wnioski),
         ]
     )
+    """,
+    name="_",
+)
 
 
 if __name__ == "__main__":
